@@ -5,15 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benefícios | SmartTimer – Timer de irrigação </title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script>
+// Roda antes do CSS para a página já abrir no tema certo, sem clarão.
+const SISTEMA_ESCURO = matchMedia('(prefers-color-scheme: dark)');
+function lerTema() {
+  try { const t = localStorage.getItem('tema'); return ['claro', 'escuro'].includes(t) ? t : 'sistema'; }
+  catch { return 'sistema'; }
+}
+function pintarTema(t) {
+  document.documentElement.dataset.tema = t === 'sistema' ? (SISTEMA_ESCURO.matches ? 'escuro' : 'claro') : t;
+}
+pintarTema(lerTema());
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <a href="#" class="logo" aria-label="SmartTimer – início">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#2f7d4f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-4 6-7 10-9"/></svg>
-    SmartTimer
-  </a>
+  <div class="topo-esq">
+    <div class="tema">
+      <button type="button" class="tema-botao" id="tema-botao" aria-haspopup="menu" aria-expanded="false" aria-controls="tema-menu" aria-label="Tema"></button>
+      <div class="tema-menu" id="tema-menu" role="menu" aria-label="Tema" hidden></div>
+    </div>
+    <a href="#" class="logo" aria-label="SmartTimer – início">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+      SmartTimer
+    </a>
+  </div>
   <nav aria-label="Principal">
     <a href="#">Soluções</a>
     <a href="#">Setores</a>
@@ -35,7 +53,10 @@ const ICONES = {
   gota: '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/>',
   alvo: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
   moeda: '<path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M9 10.5c1-1.5 5-1.5 6 0M12 7v10M10 15c.5.7 3.5.7 4 0"/>',
-  escudo: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>'
+  escudo: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  lua: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
 };
 const svgIcone = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[k]}</svg>`;
 
@@ -83,15 +104,15 @@ const PASSOS = [['Instale','Conecte o timer ao seu sistema de irrigação existe
 const cta = `<section class="cta" id="contato"><div class="cta-caixa"><div><h2>Resultados reais para o seu cultivo.</h2><p>Descubra como a tecnologia pode ajudar a sua produção.</p></div><a href="mailto:contato@smarttimer.com.br" class="btn btn-claro">Fale com um especialista</a></div></section>`;
 
 const ilustracao = t => `<svg viewBox="0 0 400 280" role="img" aria-label="Ilustração: painel do SmartTimer com gráfico de consumo de água">
-  <rect x="8" y="8" width="384" height="264" rx="16" fill="#fff" stroke="#e3ece6"/>
-  <text x="28" y="40" font-family="Poppins,sans-serif" font-weight="600" font-size="14" fill="#123d26">${t}</text>
-  <circle cx="352" cy="34" r="6" fill="#2f7d4f"/><text x="296" y="38" font-size="11" fill="#5f6f66" font-family="Inter,sans-serif">Ativo</text>
-  <g fill="#cfe7d6"><rect x="32" y="150" width="28" height="90" rx="5"/><rect x="82" y="120" width="28" height="120" rx="5"/><rect x="132" y="135" width="28" height="105" rx="5"/></g>
-  <g fill="#2f7d4f"><rect x="182" y="90" width="28" height="150" rx="5"/><rect x="232" y="105" width="28" height="135" rx="5"/><rect x="282" y="70" width="28" height="170" rx="5"/><rect x="332" y="100" width="28" height="140" rx="5"/></g>
-  <path d="M28 244h344" stroke="#e3ece6"/>
-  <path d="M60 80c4 6 8 10 8 15a8 8 0 0 1-16 0c0-5 4-9 8-15Z" fill="#2f7d4f" transform="translate(-24 -26)"/>
-  <text x="48" y="70" font-size="12" fill="#5f6f66" font-family="Inter,sans-serif">Consumo semanal</text>
-  <rect x="28" y="84" width="120" height="8" rx="4" fill="#e8f3ec"/><rect x="28" y="84" width="78" height="8" rx="4" fill="#2f7d4f"/>
+  <rect x="8" y="8" width="384" height="264" rx="16" style="fill:var(--superficie);stroke:var(--borda)"/>
+  <text x="28" y="40" font-family="Poppins,sans-serif" font-weight="600" font-size="14" style="fill:var(--titulo)">${t}</text>
+  <circle cx="352" cy="34" r="6" style="fill:var(--verde)"/><text x="296" y="38" font-size="11" style="fill:var(--texto-suave)" font-family="Inter,sans-serif">Ativo</text>
+  <g style="fill:var(--brilho)"><rect x="32" y="150" width="28" height="90" rx="5"/><rect x="82" y="120" width="28" height="120" rx="5"/><rect x="132" y="135" width="28" height="105" rx="5"/></g>
+  <g style="fill:var(--verde)"><rect x="182" y="90" width="28" height="150" rx="5"/><rect x="232" y="105" width="28" height="135" rx="5"/><rect x="282" y="70" width="28" height="170" rx="5"/><rect x="332" y="100" width="28" height="140" rx="5"/></g>
+  <path d="M28 244h344" style="stroke:var(--borda)"/>
+  <path d="M60 80c4 6 8 10 8 15a8 8 0 0 1-16 0c0-5 4-9 8-15Z" style="fill:var(--verde)" transform="translate(-24 -26)"/>
+  <text x="48" y="70" font-size="12" style="fill:var(--texto-suave)" font-family="Inter,sans-serif">Consumo semanal</text>
+  <rect x="28" y="84" width="120" height="8" rx="4" style="fill:var(--verde-claro)"/><rect x="28" y="84" width="78" height="8" rx="4" style="fill:var(--verde)"/>
 </svg>`;
 
 function home() {
@@ -181,6 +202,59 @@ document.addEventListener('click', e => {
   if (c) { e.preventDefault(); const el = document.getElementById('contato'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
 });
 render();
+
+// Seletor de tema
+const TEMAS = { claro: ['Claro', 'sol'], escuro: ['Escuro', 'lua'], sistema: ['Sistema', 'monitor'] };
+const temaBotao = document.getElementById('tema-botao');
+const temaMenu = document.getElementById('tema-menu');
+let temaAtual = lerTema();
+
+temaMenu.innerHTML = Object.entries(TEMAS).map(([id, [nome, icone]]) =>
+  `<button type="button" role="menuitemradio" tabindex="-1" data-opcao="${id}">${svgIcone(icone)}${nome}</button>`).join('');
+const temaOpcoes = [...temaMenu.children];
+
+function mostrarTema() {
+  const [nome, icone] = TEMAS[temaAtual];
+  pintarTema(temaAtual);
+  temaBotao.innerHTML = svgIcone(icone);
+  temaBotao.setAttribute('aria-label', `Tema: ${nome}`);
+  temaBotao.title = `Tema: ${nome}`;
+  temaOpcoes.forEach(o => o.setAttribute('aria-checked', o.dataset.opcao === temaAtual));
+}
+function abrirMenuTema() {
+  temaMenu.hidden = false;
+  temaBotao.setAttribute('aria-expanded', 'true');
+  temaOpcoes.find(o => o.dataset.opcao === temaAtual).focus();
+}
+function fecharMenuTema(devolverFoco) {
+  if (temaMenu.hidden) return;
+  if (devolverFoco) temaBotao.focus();
+  temaMenu.hidden = true;
+  temaBotao.setAttribute('aria-expanded', 'false');
+}
+
+temaBotao.addEventListener('click', () => temaMenu.hidden ? abrirMenuTema() : fecharMenuTema(true));
+temaBotao.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); abrirMenuTema(); }
+});
+temaMenu.addEventListener('click', e => {
+  const o = e.target.closest('[data-opcao]');
+  if (!o) return;
+  temaAtual = o.dataset.opcao;
+  try { localStorage.setItem('tema', temaAtual); } catch { /* sem armazenamento: vale só nesta visita */ }
+  mostrarTema();
+  fecharMenuTema(true);
+});
+temaMenu.addEventListener('keydown', e => {
+  const n = temaOpcoes.length, i = temaOpcoes.indexOf(document.activeElement);
+  const destino = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+  if (destino !== undefined) { e.preventDefault(); temaOpcoes[destino].focus(); }
+  else if (e.key === 'Escape') { e.preventDefault(); fecharMenuTema(true); }
+  else if (e.key === 'Tab') fecharMenuTema(true); // o Tab segue a partir do botão
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.tema')) fecharMenuTema(false); });
+SISTEMA_ESCURO.addEventListener('change', () => pintarTema(temaAtual));
+mostrarTema();
 </script>
 </body>
 </html>
